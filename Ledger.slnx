@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Ledger.Domain.Tests/Ledger.Domain.Tests.csproj" />
+  <Project Path="Ledger.Domain/Ledger.Domain.csproj" />
+</Solution>
