@@ -4,13 +4,15 @@ namespace Ledger.Domain
 {
     public class LedgerTransaction
     {
-        public List<Entry> Entries { get; }
+        private readonly List<Entry> _entries;
+        public IReadOnlyList<Entry> Entries => _entries;
+
         public DateTime TransactionDate { get; } = DateTime.Now;
 
         public LedgerTransaction(List<Entry> entries, DateTime transactionDate)
         {
             ValidateLedgerTransaction(entries, transactionDate);
-            Entries = entries;
+            _entries = new List<Entry>(entries);
             TransactionDate = transactionDate;
         }
 
@@ -19,16 +21,34 @@ namespace Ledger.Domain
             if(entries == null || entries.Count == 0)
             {
                 throw new ArgumentNullException(nameof(entries), "No entries in transaction.");
-            }   
+            }
+            else if(entries.Count < 2)
+            {
+                throw new ArgumentException("Less than two entries in transaction.");
+            }
             else if(transactionDate > DateTime.Now)
             {
                 throw new ApplicationException("Transaction date greater than now.");
             }
             
-            ValidateEntriesAmounts(entries);
+            ValidateEntriesBalance(entries);
+            ValidateEntriesCurrencies(entries);
         }
 
-        private static void ValidateEntriesAmounts(List<Entry> entries)
+        private static void ValidateEntriesCurrencies(List<Entry> entries)
+        {
+            var currentCurrency = entries.First().Money.CurrencyName;
+
+            for (int i = 1; i < entries.Count; i++)
+            {
+                if (entries[i].Money.CurrencyName != currentCurrency)
+                {
+                    throw new ApplicationException("More than one currency for the transaction is not allowed.");
+                }
+            }
+        }
+
+        private static void ValidateEntriesBalance(List<Entry> entries)
         {
             var sum = new decimal(0);
 
