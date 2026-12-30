@@ -5,7 +5,7 @@ namespace Ledger.Domain
     public class LedgerTransaction
     {
         private readonly List<Entry> _entries;
-        public IReadOnlyList<Entry> Entries => _entries;
+        public IReadOnlyList<Entry> Entries => _entries.AsReadOnly();
 
         public DateTime TransactionDate { get; } = DateTime.Now;
 

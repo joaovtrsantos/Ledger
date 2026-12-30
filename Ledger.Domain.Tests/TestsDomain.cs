@@ -9,7 +9,7 @@ namespace Ledger.Domain.Tests
         {
             var moneyWithNegativeAmount = new Money("BRL", -80);
             Assert.Throws<ArgumentException>(() => 
-                new Entry("111112-4", Enums.EntryType.Credit, moneyWithNegativeAmount)
+                new Entry("111112-4", EntryType.Credit, moneyWithNegativeAmount)
             );
         }
 
@@ -121,5 +121,20 @@ namespace Ledger.Domain.Tests
             );
         }
 
+        [Fact]
+        public void CastEntriesToList_ShouldThrowInvalidCastException()
+        {
+            var moneyCredit = new Money("USD", 60m);
+            var moneyDebit = new Money("USD", 60m);
+
+            var transactionCredit = new Entry("111111-0", EntryType.Credit, moneyCredit);
+            var transactionDebit = new Entry("111110-1", EntryType.Debit, moneyDebit);
+
+            var ledgerTransaction = new LedgerTransaction(new List<Entry>([transactionCredit, transactionDebit]), DateTime.Now);
+
+            Assert.Throws<InvalidCastException>(() =>
+                (List<Entry>)ledgerTransaction.Entries
+            );
+        }
     }
 }
