@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Ledger.Domain.Tests/Ledger.Domain.Tests.csproj" />
   <Project Path="Ledger.Domain/Ledger.Domain.csproj" />
+  <Project Path="Ledger.Infrastructure/Ledger.Infrastructure.csproj" Id="5b6dd640-a4b2-48f6-bc9f-455030bbc8fc" />
 </Solution>
