@@ -8,5 +8,3 @@ CREATE TABLE Events
 	CONSTRAINT PK_Events PRIMARY KEY (StreamId, Version),
 	CONSTRAINT CK_Events_Data CHECK (ISJSON(Data) = 1)
 )
-
-
